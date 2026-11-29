@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Repository\CategoryRepository;
 use App\Repository\ProductRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -54,10 +55,35 @@ class HomeController extends AbstractController
     }
 
     #[Route('/boutique', name: 'app_shop')]
-    public function boutique(ProductRepository $productRepository): Response
-    {
+    public function boutique(
+        Request $request,
+        ProductRepository $productRepository,
+        CategoryRepository $categoryRepository,
+    ): Response {
+        $categorieId = $request->query->getInt('categorie', 0);
+
+        if ($categorieId === 0) {
+            $produits = $productRepository->findAll();
+        } else {
+            $produits = $productRepository->findBy(['category' => $categorieId]);
+        }
+
+        $prixMax = $request->query->getString('prixMax');
+
+        if (is_numeric($prixMax) && (float) $prixMax >= 0) {
+            $prixMaxCentimes = round((float) $prixMax * 100);
+
+            $produits = array_filter(
+                $produits,
+                static fn ($produit): bool => $produit->getPrice() <= $prixMaxCentimes,
+            );
+        }
+
         return $this->render('shop.html.twig', [
-            'produits' => $productRepository->findAll(),
+            'prixMax' => $prixMax,
+            'produits' => $produits,
+            'categories' => $categoryRepository->findBy([], ['name' => 'ASC']),
+            'categorieId' => $categorieId,
         ]);
     }
 
