@@ -2,8 +2,10 @@
 
 namespace App\Controller;
 
+use App\Repository\BrandRepository;
 use App\Repository\CategoryRepository;
 use App\Repository\ProductRepository;
+use App\Repository\SliderRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -12,7 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home')]
-    public function index(CategoryRepository $categoryRepository): Response
+    public function index(CategoryRepository $categoryRepository, SliderRepository $sliderRepository): Response
     {
         $produits = [
             [
@@ -51,6 +53,7 @@ class HomeController extends AbstractController
             'produits' => $produits,
             'avis' => $avis,
             'categories' => $categoryRepository->findBy([], ['id' => 'ASC'], 5), // affiche que 5 categ
+            'slides' => $sliderRepository->findBy([], ['id' => 'ASC']),
         ]);
     }
 
@@ -59,15 +62,21 @@ class HomeController extends AbstractController
         Request $request,
         ProductRepository $productRepository,
         CategoryRepository $categoryRepository,
+        BrandRepository $brandRepository,
     ): Response {
         $categorieId = $request->query->getInt('categorie', 0);
+        $marqueId = $request->query->getInt('marque', 0);
+        $criteres = [];
 
-        if ($categorieId === 0) {
-            $produits = $productRepository->findAll();
-        } else {
-            $produits = $productRepository->findBy(['category' => $categorieId]);
+        if ($categorieId !== 0) {
+            $criteres['category'] = $categorieId;
         }
 
+        if ($marqueId !== 0) {
+            $criteres['brand'] = $marqueId;
+        }
+
+        $produits = $productRepository->findBy($criteres, ['id' => 'ASC']);
         $prixMax = $request->query->getString('prixMax');
 
         if (is_numeric($prixMax) && (float) $prixMax >= 0) {
@@ -84,13 +93,17 @@ class HomeController extends AbstractController
             'produits' => $produits,
             'categories' => $categoryRepository->findBy([], ['name' => 'ASC']),
             'categorieId' => $categorieId,
+            'marques' => $brandRepository->findBy([], ['name' => 'ASC']),
+            'marqueId' => $marqueId,
         ]);
     }
 
     #[Route('/contact', name: 'app_contact')]
-    public function contact(): Response
+    public function contact(Request $request): Response
     {
-        return $this->render('contact.html.twig');
+        return $this->render('contact.html.twig', [
+            'sujet' => $request->query->getString('sujet'),
+        ]);
     }
 
     #[Route('/a-propos', name: 'app_about', methods: ['GET'])]

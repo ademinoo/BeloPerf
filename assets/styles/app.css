@@ -699,6 +699,73 @@ input {
     color: var(--color-primary);
 }
 
+.hero-page-title {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.hero-slide .home-title {
+    max-inline-size: 17ch;
+    font-size: clamp(1.875rem, 5vw, 4.5rem);
+    white-space: normal;
+    text-wrap: balance;
+}
+
+.hero-slider-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-4);
+}
+
+.hero-slider-controls[hidden] {
+    display: none;
+}
+
+.hero-slider-button {
+    display: grid;
+    place-items: center;
+    inline-size: 2.125rem;
+    block-size: 2.125rem;
+    padding: 0;
+    border: var(--border-default);
+    border-radius: 50%;
+    background-color: var(--color-overlay);
+    color: var(--color-heading);
+    cursor: pointer;
+}
+
+.hero-slider-button:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-raised);
+}
+
+.hero-slider-button:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+}
+
+.hero-slider-arrow {
+    inline-size: 1rem;
+    block-size: 1rem;
+}
+
+.hero-slider-button-previous .hero-slider-arrow {
+    transform: rotate(180deg);
+}
+
+.hero-slider-position {
+    min-inline-size: 2.5rem;
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
 .home-hero p {
     max-width: 34rem;
     margin: 0;
@@ -1732,6 +1799,46 @@ footer a:hover {
     .contact-form-row {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+/* Filtres de la boutique */
+.page-shop .filtres-container :is(.marques, .prix) {
+    display: grid;
+    width: 100%;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+.page-shop .filtres-container :is(.marques, .prix) .title {
+    margin: 0;
+    color: var(--color-white);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.page-shop .filtres-container :is(select, input[type="number"]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-2);
+    border: var(--border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-input);
+    color: var(--color-heading);
+    font: inherit;
+}
+
+.shop-empty {
+    grid-column: 1 / -1;
+}
+
+.categorie-card a.card {
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-stages {
+    scroll-margin-top: 6rem;
 }
 
 /* Accessibilité : animations réduites */

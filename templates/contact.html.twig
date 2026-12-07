@@ -18,17 +18,28 @@
                     <div class="contact-form-row">
                         <div class="contact-field">
                             <label for="contact-name">Nom</label>
-                            <input id="contact-name" name="nom" type="text" autocomplete="name" required>
+                            <input id="contact-name" name="nom" type="text" autocomplete="family-name" required>
                         </div>
+                        <div class="contact-field">
+                            <label for="contact-firstname">Prénom</label>
+                            <input id="contact-firstname" name="prenom" type="text" autocomplete="given-name" required>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-row">
                         <div class="contact-field">
                             <label for="contact-email">Adresse e-mail</label>
                             <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-phone">Téléphone</label>
+                            <input id="contact-phone" name="telephone" type="tel" autocomplete="tel">
                         </div>
                     </div>
 
                     <div class="contact-field">
                         <label for="contact-subject">Sujet</label>
-                        <input id="contact-subject" name="sujet" type="text" required>
+                        <input id="contact-subject" name="sujet" type="text" value="{{ sujet }}" required>
                     </div>
 
                     <div class="contact-field">

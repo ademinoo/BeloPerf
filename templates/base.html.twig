@@ -63,7 +63,7 @@
                     </summary>
                     <nav class="header-mobile-nav" aria-label="Navigation mobile">
                         <a href="{{ path('app_home') }}" class="header-link" title="Accueil">Accueil</a>
-                        <span class="header-link" aria-disabled="true">Boutique <small>Bientôt</small></span>
+                        <a href="{{ path('app_shop') }}" class="header-link">Boutique</a>
                         <a href="{{ path('app_about') }}" class="header-link">À propos</a>
                         <a href="{{ path('app_contact') }}" class="header-link" title="Contact">Contact</a>
                     </nav>
@@ -84,16 +84,15 @@
                 </section>
                 <section class="shop-nav">
                     <p>LA BOUTIQUE</p>
-                    <a href="#">Tous les produits</a>
-                    <a href="#">Stages 1/2/3</a>
-                    <a href="#">Echappement</a>
-                    <a href="#">Admission</a>
+                    <a href="{{ path('app_shop') }}">Tous les produits</a>
+                    <a href="{{ path('app_home') }}#stages">Stages 1/2/3</a>
+                    <a href="{{ path('app_shop') }}#filtres-title">Nos catégories</a>
+                    <a href="{{ path('app_shop') }}#marque">Nos marques</a>
                 </section>
                 <section class="info-nav">
                     <p>INFORMATIONS</p>
                     <a href="{{ path('app_about') }}">Notre concept</a>
-                    <a href="#">Mon compte</a>
-                    <a href="#">Mon panier</a>
+                    <a href="{{ path('app_contact') }}">Nous contacter</a>
                 </section>
                 <section class="contact-nav">
                     <p>ECRIVEZ-NOUS</p>

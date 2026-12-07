@@ -6,14 +6,44 @@
     <section class="home-hero" aria-label="Belo Perf — performance automobile">
         <div class="home-hero-content">
 
-            <h1 class="home-title">PLUS DE PUISSANCE.</h1>
-            <h1 class="home-title home-title-accent">PLUS DE sensations.</h1>
+            <div data-controller="slider">
+                <h1 class="hero-page-title">BeloPerf — Performance automobile</h1>
 
-            <p>Stages 1, 2 et 3, échappements, admissions et équipements de performance. Découvrez une sélection conçue pour les passionnés d'automobile.</p>
+                <div aria-live="polite">
+                    {% for slide in slides %}
+                        <div class="hero-slide" data-slider-target="slide"
+                             {% if not loop.first %}hidden{% endif %}>
+                            <h2 class="home-title">{{ slide.title }}</h2>
+                            <p>{{ slide.content }}</p>
 
-            <div class="button-container">
-                <a class=" button btn-red">Explorer la boutique {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}</a>
-                <a class="button btn-white">Découvrir nos stages {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}</a>
+                            {% if slide.buttonLink and slide.buttonText %}
+                                <div class="button-container">
+                                    <a class="button btn-red" href="{{ slide.buttonLink }}">
+                                        {{ slide.buttonText }}
+                                        {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <p>Pièces automobiles et prestations de préparation moteur.</p>
+                    {% endfor %}
+                </div>
+
+                {% if slides|length > 1 %}
+                    <div class="hero-slider-controls" role="group" aria-label="Navigation du slider"
+                         data-slider-target="controls" hidden>
+                        <button type="button" class="hero-slider-button hero-slider-button-previous"
+                                aria-label="Slide précédente" data-action="slider#previous">
+                            {{ ux_icon('tabler:arrow-right', {class: 'hero-slider-arrow', 'aria-hidden': 'true', focusable: 'false'}) }}
+                        </button>
+                        <span class="hero-slider-position" data-slider-target="position">1 / {{ slides|length }}</span>
+                        <button type="button" class="hero-slider-button"
+                                aria-label="Slide suivante" data-action="slider#next">
+                            {{ ux_icon('tabler:arrow-right', {class: 'hero-slider-arrow', 'aria-hidden': 'true', focusable: 'false'}) }}
+                        </button>
+                    </div>
+                {% endif %}
             </div>
 
             <div class="stats-container">
@@ -84,17 +114,17 @@
                 <span>Explorez notre univers</span>
                 <h6>Catégories à découvrir</h6>
             </div>
-            <a>Voir toute la boutique {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}</a>
+            <a href="{{ path('app_shop') }}">Voir toute la boutique {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}</a>
         </div>
         <div class="categorie-card">
             {% for categorie in categories %}
-                <div class="card">
+                <a class="card" href="{{ path('app_shop', {categorie: categorie.id}) }}">
                     <img src="{{ asset(categorie.image) }}" alt="">
                     <div>
                         <span>{{ categorie.name }}</span>
                         {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}
                     </div>
-                </div>
+                </a>
             {% endfor %}
         </div>
     </section>
@@ -105,7 +135,7 @@
                 <span>La sélection BELOPERF</span>
                 <h6>Produits à découvrir</h6>
             </div>
-            <a>Tous les produits {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}</a>
+            <a href="{{ path('app_shop') }}">Tous les produits {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}</a>
         </div>
         <div class="product-card">
             {% for produit in produits %}
@@ -131,7 +161,7 @@
         </div>
     </section>
 
-    <section class="home-section home-stages">
+    <section class="home-section home-stages" id="stages">
         <div class="section-heading">
             <div>
                 <span>Trouvez votre niveau</span>
@@ -156,7 +186,7 @@
                             <span class="stage-price-label">À PARTIR DE</span>
                             <span class="stage-price">349 €</span>
                         </div>
-                        <a class="stage-discover" aria-label="Découvrir le Stage 1" aria-disabled="true">
+                        <a class="stage-discover" aria-label="Découvrir le Stage 1" href="{{ path('app_contact', {sujet: 'Stage 1'}) }}">
                             Découvrir
                             {{ ux_icon('tabler:arrow-right', {class: 'icon', 'aria-hidden': 'true', focusable: 'false'}) }}
                         </a>
@@ -181,7 +211,7 @@
                             <span class="stage-price-label">À PARTIR DE</span>
                             <span class="stage-price">549 €</span>
                         </div>
-                        <a class="stage-discover" aria-label="Découvrir le Stage 2" aria-disabled="true">
+                        <a class="stage-discover" aria-label="Découvrir le Stage 2" href="{{ path('app_contact', {sujet: 'Stage 2'}) }}">
                             Découvrir
                             {{ ux_icon('tabler:arrow-right', {class: 'icon', 'aria-hidden': 'true', focusable: 'false'}) }}
                         </a>
@@ -206,7 +236,7 @@
                             <span class="stage-price-label">À PARTIR DE</span>
                             <span class="stage-price">1199 €</span>
                         </div>
-                        <a class="stage-discover" aria-label="Découvrir le Stage 3" aria-disabled="true">
+                        <a class="stage-discover" aria-label="Découvrir le Stage 3" href="{{ path('app_contact', {sujet: 'Stage 3'}) }}">
                             Découvrir
                             {{ ux_icon('tabler:arrow-right', {class: 'icon', 'aria-hidden': 'true', focusable: 'false'}) }}
                         </a>

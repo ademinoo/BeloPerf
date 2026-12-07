@@ -35,6 +35,17 @@
                         </label>
                     {% endfor %}
                 </div>
+                <div class="marques">
+                    <label class="title" for="marque">MARQUE</label>
+                    <select id="marque" name="marque">
+                        <option value="0">Toutes les marques</option>
+                        {% for marque in marques %}
+                            <option value="{{ marque.id }}" {% if marqueId == marque.id %}selected{% endif %}>
+                                {{ marque.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
                 <div class="prix">
                     <p class="title"><label for="prixMax">PRIX MAXIMUM (€)</label></p>
                     <input type="number" name="prixMax" id="prixMax" value="{{ prixMax }}" min="0" step="0.01">
@@ -63,6 +74,8 @@
                             </div>
                         </div>
                     </article>
+                {% else %}
+                    <p class="shop-empty" role="status">Aucun produit ne correspond à ces filtres.</p>
                 {% endfor %}
             </section>
         </div>
