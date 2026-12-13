@@ -1893,18 +1893,42 @@ footer a:hover {
 }
 
 /* Accessibilité : animations réduites */
+.admin-actions {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.admin-delete-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary-light);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.admin-delete-button:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+}
+
 .admin-form {
     display: grid;
     gap: var(--space-4);
     max-width: 36rem;
 }
 
-.admin-form .contact-field > div {
+.admin-form .contact-field > div,
+.contact-form .contact-field > div {
     display: grid;
     gap: var(--space-2);
 }
 
-.admin-form ul {
+.admin-form ul,
+.contact-form ul {
     color: var(--color-primary-light);
 }
 

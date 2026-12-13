@@ -1,0 +1,9 @@
+{{ form_start(form, {attr: {class: 'admin-form'}}) }}
+    {{ form_errors(form) }}
+    {% for field in [form.title, form.content, form.buttonText, form.buttonLink] %}
+        <div class="contact-field">
+            {{ form_row(field) }}
+        </div>
+    {% endfor %}
+    <button type="submit" class="button btn-red">{{ button_label }}</button>
+{{ form_end(form) }}

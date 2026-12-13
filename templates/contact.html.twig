@@ -14,48 +14,29 @@
             <section class="page-panel page-panel-accent" aria-labelledby="contact-form-title">
                 <h2 id="contact-form-title">Écrivez-nous</h2>
 
-                <form class="contact-form" method="post">
+                {% for message in app.flashes('success') %}
+                    <p class="admin-flash" role="status">{{ message }}</p>
+                {% endfor %}
+
+                {{ form_start(form, {attr: {class: 'contact-form'}}) }}
+                    {{ form_errors(form) }}
                     <div class="contact-form-row">
-                        <div class="contact-field">
-                            <label for="contact-name">Nom</label>
-                            <input id="contact-name" name="nom" type="text" autocomplete="family-name" required>
-                        </div>
-                        <div class="contact-field">
-                            <label for="contact-firstname">Prénom</label>
-                            <input id="contact-firstname" name="prenom" type="text" autocomplete="given-name" required>
-                        </div>
+                        <div class="contact-field">{{ form_row(form.lastName) }}</div>
+                        <div class="contact-field">{{ form_row(form.firstName) }}</div>
                     </div>
-
                     <div class="contact-form-row">
-                        <div class="contact-field">
-                            <label for="contact-email">Adresse e-mail</label>
-                            <input id="contact-email" name="email" type="email" autocomplete="email" required>
-                        </div>
-                        <div class="contact-field">
-                            <label for="contact-phone">Téléphone</label>
-                            <input id="contact-phone" name="telephone" type="tel" autocomplete="tel">
-                        </div>
+                        <div class="contact-field">{{ form_row(form.email) }}</div>
+                        <div class="contact-field">{{ form_row(form.phone) }}</div>
                     </div>
-
-                    <div class="contact-field">
-                        <label for="contact-subject">Sujet</label>
-                        <input id="contact-subject" name="sujet" type="text" value="{{ sujet }}" required>
-                    </div>
-
-                    <div class="contact-field">
-                        <label for="contact-message">Message</label>
-                        <textarea id="contact-message" name="message" rows="5" aria-describedby="contact-message-hint" required></textarea>
-                        <small id="contact-message-hint">Pour une question de compatibilité, indiquez le modèle, l’année et la motorisation.</small>
-                    </div>
-
+                    <p>Renseigne au moins ton e-mail ou ton t?l?phone.</p>
+                    <div class="contact-field">{{ form_row(form.message) }}</div>
                     <div class="contact-actions">
-                        <button class="button btn-red" type="submit" disabled>
+                        <button class="button btn-red" type="submit">
                             Envoyer le message
                             {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}
                         </button>
-                        <small>Envoi indisponible pour le moment.</small>
                     </div>
-                </form>
+                {{ form_end(form) }}
             </section>
 
             <aside class="page-panel contact-details" aria-labelledby="contact-details-title">

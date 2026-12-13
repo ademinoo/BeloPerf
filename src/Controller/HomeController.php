@@ -2,6 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\Contact;
+use App\Form\ContactType;
+use Doctrine\ORM\EntityManagerInterface;
 use App\Repository\BrandRepository;
 use App\Repository\CategoryRepository;
 use App\Repository\ProductRepository;
@@ -98,11 +101,28 @@ class HomeController extends AbstractController
         ]);
     }
 
-    #[Route('/contact', name: 'app_contact')]
-    public function contact(Request $request): Response
+    #[Route('/contact', name: 'app_contact', methods: ['GET', 'POST'])]
+    public function contact(Request $request, EntityManagerInterface $entityManager): Response
     {
+        $contact = new Contact();
+        $sujet = $request->query->getString('sujet');
+        if ($sujet !== '') {
+            $contact->setMessage('Demande concernant '.$sujet.'.');
+        }
+
+        $form = $this->createForm(ContactType::class, $contact);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($contact);
+            $entityManager->flush();
+            $this->addFlash('success', 'Ta demande a été enregistrée. Nous te recontacterons.');
+
+            return $this->redirectToRoute('app_contact');
+        }
+
         return $this->render('contact.html.twig', [
-            'sujet' => $request->query->getString('sujet'),
+            'form' => $form,
         ]);
     }
 

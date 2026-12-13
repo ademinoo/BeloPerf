@@ -55,6 +55,31 @@ final class CategoryController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}/supprimer', name: 'app_admin_category_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(Category $category, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $token = $request->getPayload()->getString('_token');
+
+        if (!$this->isCsrfTokenValid('delete_category'.$category->getId(), $token)) {
+            $this->addFlash('danger', 'La suppression a été refusée. Recharge la page et réessaie.');
+
+            return $this->redirectToRoute('app_admin_category_index');
+        }
+
+        if (!$category->getProducts()->isEmpty()) {
+            $this->addFlash('warning', 'Impossible de supprimer cette catégorie : des produits y sont associés.');
+
+            return $this->redirectToRoute('app_admin_category_index');
+        }
+
+        $entityManager->remove($category);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Catégorie supprimée.');
+
+        return $this->redirectToRoute('app_admin_category_index');
+    }
+
     #[Route('', name: 'app_admin_category_index', methods: ['GET'])]
     public function index(CategoryRepository $repository): Response
     {

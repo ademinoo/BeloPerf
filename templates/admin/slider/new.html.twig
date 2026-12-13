@@ -1,0 +1,9 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouveau slide — Administration BeloPerf{% endblock %}
+
+{% block admin_content %}
+    <h1>Nouveau slide</h1>
+    {% include 'admin/slider/_form.html.twig' with {form: form, button_label: 'Ajouter'} only %}
+    <p><a href="{{ path('app_admin_slider_index') }}">Retourner aux slides</a></p>
+{% endblock %}

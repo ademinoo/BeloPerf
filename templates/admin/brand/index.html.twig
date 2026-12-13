@@ -4,6 +4,7 @@
 
 {% block admin_content %}
     <h1>Marques</h1>
+    <p><a class="button btn-red" href="{{ path('app_admin_brand_new') }}">Ajouter une marque</a></p>
 
     <div class="admin-table-scroll" tabindex="0" role="region" aria-label="Marques">
         <table class="admin-table">
@@ -11,6 +12,7 @@
                 <tr>
                     <th scope="col">Nom</th>
                     <th scope="col">Produits associés</th>
+                    <th scope="col">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -18,10 +20,16 @@
                     <tr>
                         <td>{{ brand.name }}</td>
                         <td>{{ brand.products|length }}</td>
+                        <td>
+                            <div class="admin-actions">
+                                <a href="{{ path('app_admin_brand_edit', {id: brand.id}) }}">Modifier</a>
+                                {% include 'admin/brand/_delete_form.html.twig' with {brand: brand} only %}
+                            </div>
+                        </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="2">Aucune marque.</td>
+                        <td colspan="3">Aucune marque.</td>
                     </tr>
                 {% endfor %}
             </tbody>
