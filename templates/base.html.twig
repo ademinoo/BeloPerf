@@ -20,6 +20,7 @@
         {% endif %}
     </head>
     <body class="{% block body_class %}{% endblock %}">
+        {% block header %}
         <header class="site-header">
             <div class="header-container">
                 <a class="header-logo" href="{{ path('app_home') }}" aria-label="Belo Perf — Accueil">
@@ -70,7 +71,9 @@
                 </details>
             </div>
         </header>
+        {% endblock %}
         {% block body %}{% endblock %}
+        {% block footer %}
         <footer>
             <div class="footer-nav">
                 <section class="small-desc">
@@ -112,5 +115,6 @@
                 <p>La performance a petit prix</p>
             </div>
         </footer>
+        {% endblock %}
     </body>
 </html>

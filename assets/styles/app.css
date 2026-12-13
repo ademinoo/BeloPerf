@@ -1729,7 +1729,8 @@ footer a:hover {
 }
 
 .contact-field input,
-.contact-field textarea {
+.contact-field textarea,
+.admin-form select {
     width: 100%;
     min-height: var(--input-min-height);
     padding: var(--input-padding-y) var(--input-padding-x);
@@ -1745,7 +1746,7 @@ footer a:hover {
     resize: vertical;
 }
 
-.contact-field :is(input, textarea):focus-visible {
+.contact-field :is(input, textarea, select):focus-visible {
     border-color: var(--input-focus-border);
     outline: var(--focus-outline);
     outline-offset: 2px;
@@ -1852,22 +1853,105 @@ footer a:hover {
     scroll-margin-top: 6rem;
 }
 
-/* Listes d'administration */
+/* Administration */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    padding: 2rem 1.25rem;
+    border-right: var(--border-default);
+    background: var(--color-surface);
+}
+
+.admin-logo {
+    color: var(--color-heading);
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.admin-logo span {
+    color: var(--color-primary-light);
+}
+
+.admin-eyebrow {
+    margin: 0.75rem 0 2rem;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+}
+
+.admin-workspace {
+    min-width: 0;
+}
+
+.admin-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    border-bottom: var(--border-default);
+    background: var(--color-surface);
+}
+
 .admin-page {
     width: 100%;
     max-width: var(--container-max);
     margin-inline: auto;
-    padding: var(--space-8) var(--container-padding);
+    padding: 2rem;
+}
+
+.admin-page h1 {
+    margin: 0 0 1.5rem;
+    color: var(--color-heading);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.admin-page > p {
+    margin-bottom: 1.5rem;
 }
 
 .admin-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
+    display: grid;
+    gap: 0.5rem;
     margin-bottom: var(--space-8);
 }
 
 .admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.admin-nav a:hover {
+    background: var(--color-surface-raised);
+}
+
+.admin-nav a[aria-current="page"] {
+    background: var(--color-primary);
+    color: white;
+    font-weight: 700;
+}
+
+.admin-nav .icon {
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.admin-back-link,
+.admin-page > p > a:not(.button) {
+    display: inline-block;
+    padding-block: 0.75rem;
     color: var(--color-heading);
     text-underline-offset: 0.25em;
 }
@@ -1903,25 +1987,53 @@ footer a:hover {
     min-width: 8rem;
 }
 
-/* Accessibilité : animations réduites */
+.admin-table tbody tr:hover {
+    background: var(--color-surface-raised);
+}
+
 .admin-actions {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     flex-wrap: wrap;
     gap: var(--space-3);
 }
 
+.admin-button,
+.admin-actions a,
 .admin-delete-button {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--color-primary-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    color: var(--color-heading);
     font: inherit;
-    text-decoration: underline;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
 }
 
-.admin-delete-button:focus-visible {
+.admin-delete-button {
+    border-color: var(--color-primary-light);
+    color: var(--color-primary-light);
+}
+
+.admin-button:hover,
+.admin-actions a:hover {
+    background: var(--color-surface-hover);
+}
+
+.admin-delete-button:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.admin-layout :is(a, button, input, textarea):focus-visible,
+.admin-login :is(a, button, input):focus-visible {
     outline: var(--focus-outline);
     outline-offset: var(--focus-offset);
 }
@@ -1930,6 +2042,24 @@ footer a:hover {
     display: grid;
     gap: var(--space-4);
     max-width: 36rem;
+    padding: 1.5rem;
+    border: var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.admin-form .button {
+    justify-self: start;
+}
+
+.admin-form input[type="checkbox"] {
+    justify-self: start;
+    width: 1.25rem;
+    min-height: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--color-primary);
 }
 
 .admin-form .contact-field > div,
@@ -1948,6 +2078,88 @@ footer a:hover {
     border: var(--border-default);
     border-left: 3px solid var(--color-primary);
     background-color: var(--color-surface-raised);
+}
+
+.admin-flash-success {
+    border-left-color: var(--color-success);
+    background: var(--color-success-soft);
+}
+
+.admin-login {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+.admin-login-card {
+    width: min(100%, 28rem);
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.admin-login-card h1 {
+    margin-bottom: 0.75rem;
+    color: var(--color-heading);
+    font-size: 2rem;
+}
+
+.admin-login-form,
+.admin-login-form > div {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.admin-login-form {
+    gap: 1.25rem;
+    margin-block: 1.5rem;
+}
+
+.admin-login-form input {
+    min-width: 0;
+    width: 100%;
+    padding: 0.85rem;
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-input);
+    color: var(--color-heading);
+    font: inherit;
+}
+
+@media (max-width: 900px) {
+    .admin-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-sidebar {
+        padding: 1.25rem;
+        border-right: 0;
+        border-bottom: var(--border-default);
+    }
+
+    .admin-eyebrow {
+        margin-bottom: 1rem;
+    }
+
+    .admin-nav {
+        grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-topbar,
+    .admin-page {
+        padding: 1.25rem;
+    }
+
+    .admin-topbar {
+        flex-wrap: wrap;
+    }
+
+    .admin-form {
+        padding: 1rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

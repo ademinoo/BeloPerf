@@ -17,20 +17,23 @@ class Product
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 150, unique: true)]
+    #[ORM\Column(length: 255, unique: true)]
     #[Assert\NotBlank(message: 'Renseigne le nom du produit.')]
-    #[Assert\Length(max: 150, maxMessage: 'Le nom ne doit pas dépasser {{ limit }} caractères.')]
+    #[Assert\Length(max: 255, maxMessage: 'Le nom ne doit pas dépasser {{ limit }} caractères.')]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank(message: 'Renseigne la description du produit.')]
+    #[Assert\Length(max: 1000, maxMessage: 'La description ne doit pas dépasser {{ limit }} caractères.')]
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: 'Renseigne le prix du produit.')]
     #[Assert\PositiveOrZero(message: 'Le prix doit être positif ou nul.')]
     private ?int $price = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: 'Renseigne la note du produit.')]
     #[Assert\Range(
         min: 0,
         max: 20,
@@ -123,7 +126,7 @@ class Product
         return $this->family;
     }
 
-    public function setFamily(string $family): static
+    public function setFamily(?string $family): static
     {
         $this->family = $family;
 
@@ -135,7 +138,7 @@ class Product
         return $this->country;
     }
 
-    public function setCountry(string $country): static
+    public function setCountry(?string $country): static
     {
         $this->country = $country;
 

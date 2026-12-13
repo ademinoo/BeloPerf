@@ -7,6 +7,7 @@ use App\DataFixtures\CategoryFixtures;
 use App\DataFixtures\ContactFixtures;
 use App\DataFixtures\ProductFixtures;
 use App\DataFixtures\SliderFixtures;
+use App\Entity\Admin;
 use App\Repository\BrandRepository;
 use App\Repository\CategoryRepository;
 use App\Repository\SliderRepository;
@@ -37,6 +38,15 @@ final class HomeControllerTest extends WebTestCase
         }
 
         (new ORMExecutor($entityManager))->execute($loader->getFixtures(), true);
+
+        $admin = (new Admin())
+            ->setEmail('admin@example.test')
+            ->setUsername('admin')
+            ->setRoles(['ROLE_ADMIN'])
+            ->setPassword('unused-in-loginUser-tests');
+        $entityManager->persist($admin);
+        $entityManager->flush();
+        $this->client->loginUser($admin);
     }
 
     public function testCategoryFormCreatesCategoryAndShowsOneFlash(): void
@@ -612,5 +622,38 @@ final class HomeControllerTest extends WebTestCase
         $this->client->click($crawler->filter('.categorie-card a')->first()->link());
         self::assertResponseIsSuccessful();
         self::assertSelectorCount(3, '.product-title');
+    }
+
+    public function testInternalLinksOpenExistingPages(): void
+    {
+        $pages = ['/', '/boutique', '/contact', '/a-propos', '/admin'];
+        $visited = [];
+
+        while ($pages !== []) {
+            $url = array_shift($pages);
+            if (isset($visited[$url])) {
+                continue;
+            }
+            $visited[$url] = true;
+            $crawler = $this->client->request('GET', $url);
+            if ($this->client->getResponse()->isRedirect()) {
+                $crawler = $this->client->followRedirect();
+            }
+            self::assertResponseIsSuccessful(sprintf('Lien interne inaccessible : %s', $url));
+
+            foreach ($crawler->filter('a[href]') as $link) {
+                $href = $link->getAttribute('href');
+                if (str_starts_with($href, '/') && !str_starts_with($href, '//') && !isset($visited[$href])) {
+                    $pages[] = $href;
+                }
+            }
+
+            self::assertLessThan(100, count($visited));
+        }
+
+        self::assertArrayHasKey('/admin/produits/nouveau', $visited);
+        self::assertArrayHasKey('/admin/categories/nouvelle', $visited);
+        self::assertArrayHasKey('/admin/marques/nouvelle', $visited);
+        self::assertArrayHasKey('/admin/sliders/nouveau', $visited);
     }
 }

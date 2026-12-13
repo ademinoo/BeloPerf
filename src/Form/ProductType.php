@@ -8,26 +8,33 @@ use App\Entity\Product;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Intl\Countries;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 final class ProductType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // Les produits enregistrés utilisent les noms français des pays.
+        $pays = Countries::getNames('fr');
+
         $builder
             ->add('name', TextType::class, [
                 'label' => 'Nom du produit',
                 'empty_data' => '',
-                'attr' => ['maxlength' => 150],
+                'attr' => ['maxlength' => 255],
             ])
             ->add('description', TextareaType::class, [
                 'label' => 'Description',
                 'empty_data' => '',
+                'attr' => ['maxlength' => 1000],
             ])
             ->add('price', MoneyType::class, [
                 'label' => 'Prix',
@@ -41,10 +48,15 @@ final class ProductType extends AbstractType
                 'label' => 'Note sur 20',
                 'attr' => ['min' => 0, 'max' => 20],
             ])
-            ->add('family', TextType::class, [
+            ->add('family', ChoiceType::class, [
                 'label' => 'Famille',
-                'empty_data' => '',
-                'attr' => ['maxlength' => 100],
+                'placeholder' => 'Choisir une famille',
+                'choices' => [
+                    'Moteur' => 'Moteur',
+                    'Électronique' => 'Électronique',
+                    'Châssis' => 'Châssis',
+                ],
+                'invalid_message' => 'Choisis une famille de la liste.',
             ])
             ->add('brand', EntityType::class, [
                 'class' => Brand::class,
@@ -58,10 +70,12 @@ final class ProductType extends AbstractType
                 'label' => 'Catégorie',
                 'placeholder' => 'Choisir une catégorie',
             ])
-            ->add('country', TextType::class, [
+            ->add('country', CountryType::class, [
                 'label' => 'Pays',
-                'empty_data' => '',
-                'attr' => ['maxlength' => 100],
+                'placeholder' => 'Choisir un pays',
+                'choice_loader' => null,
+                'choices' => array_combine($pays, $pays),
+                'invalid_message' => 'Choisis un pays de la liste.',
             ])
             ->add('bestSeller', CheckboxType::class, [
                 'label' => 'Best Seller',
