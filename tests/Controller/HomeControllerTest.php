@@ -460,7 +460,7 @@ final class HomeControllerTest extends WebTestCase
 
         $this->client->request('GET', '/boutique');
         self::assertResponseIsSuccessful();
-        self::assertSelectorCount(12, '.product-title');
+        self::assertSelectorCount(10, '.product-title');
 
         $this->client->request('GET', '/boutique', ['marque' => $brand->getId()]);
         self::assertResponseIsSuccessful();
@@ -484,6 +484,56 @@ final class HomeControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorCount(0, '.product-title');
         self::assertSelectorTextContains('.shop-empty', 'Aucun produit');
+    }
+
+    public function testShopPaginationKeepsFiltersAndAllowsReturningToTheFirstPage(): void
+    {
+        $crawler = $this->client->request('GET', '/boutique', [
+            'categorie' => '0',
+            'marque' => '0',
+            'prixMax' => '1000',
+        ]);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(10, '.product-title');
+        self::assertSelectorTextSame('.ux-pagination [aria-current="page"]', '1');
+        self::assertSelectorCount(2, '.ux-pagination__item');
+        self::assertSelectorCount(0, '.ux-pagination__info');
+        self::assertSelectorCount(0, '.ux-pagination a[rel="prev"], .ux-pagination a[rel="next"]');
+        $firstPageNames = $crawler->filter('.product-title')->each(static fn ($node) => $node->text());
+
+        $nextLink = $crawler->filter('.ux-pagination')->selectLink('2')->link();
+        parse_str(parse_url($nextLink->getUri(), PHP_URL_QUERY), $query);
+        self::assertSame('0', $query['categorie']);
+        self::assertSame('0', $query['marque']);
+        self::assertSame('1000', $query['prixMax']);
+        self::assertSame('2', $query['page']);
+
+        $crawler = $this->client->click($nextLink);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(1, '.product-title');
+        self::assertSelectorTextSame('.product-title', 'Kit frein sport disque et étrier');
+        self::assertSelectorTextSame('.ux-pagination [aria-current="page"]', '2');
+        self::assertSelectorCount(0, '.ux-pagination a[rel="next"]');
+        self::assertSelectorExists('input[name="prixMax"][value="1000"]');
+
+        $crawler = $this->client->click($crawler->filter('.ux-pagination')->selectLink('1')->link());
+        self::assertResponseIsSuccessful();
+        self::assertSame($firstPageNames, $crawler->filter('.product-title')->each(static fn ($node) => $node->text()));
+    }
+
+    public function testShopPaginationHandlesTheLastPageAndOutOfRangePages(): void
+    {
+        $this->client->request('GET', '/boutique', ['page' => '2']);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(2, '.product-title');
+
+        $this->client->request('GET', '/boutique', ['page' => '3']);
+        self::assertResponseStatusCodeSame(404);
+
+        $this->client->request('GET', '/boutique', ['page' => '0']);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(10, '.product-title');
     }
 
     public function testContactSavesValidRequestWithEmailOrPhoneAndRedirects(): void

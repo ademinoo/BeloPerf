@@ -1832,6 +1832,17 @@ footer a:hover {
     grid-column: 1 / -1;
 }
 
+.page-shop .ux-pagination {
+    grid-column: 1 / -1;
+    --ux-pagination-color: var(--color-heading);
+    --ux-pagination-muted-color: var(--color-text-muted);
+    --ux-pagination-border-color: var(--color-border);
+    --ux-pagination-background: var(--color-surface-raised);
+    --ux-pagination-active-background: var(--color-primary);
+    --ux-pagination-active-color: var(--color-white);
+    --ux-pagination-focus-color: var(--color-primary-light);
+}
+
 .categorie-card a.card {
     color: inherit;
     text-decoration: none;

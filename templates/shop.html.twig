@@ -4,6 +4,11 @@
 
 {% block body_class %}page-shop{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('@symfony/ux-pagination/style.min.css') }}">
+{% endblock %}
+
 {% block body %}
     <main>
         {% include '_page_banner.html.twig' with {
@@ -13,8 +18,12 @@
         } only %}
 
         <div class="shop-content">
-            <form class="filtres-container" method="get"
-                action="{{ path('app_shop') }}" aria-labelledby="filtres-title">
+            <form
+                class="filtres-container"
+                method="get"
+                action="{{ path('app_shop') }}"
+                aria-labelledby="filtres-title"
+            >
                 <h6 id="filtres-title">FILTRER LES PRODUITS</h6>
                 <hr>
 
@@ -22,15 +31,23 @@
                     <p class="title">CATÉGORIES</p>
 
                     <label class="filtre">
-                        <input type="radio" name="categorie" value="0"
-                               {% if categorieId == 0 %}checked{% endif %}>
+                        <input
+                            type="radio"
+                            name="categorie"
+                            value="0"
+                            {% if categorieId == 0 %}checked{% endif %}
+                        >
                         <span>Tout</span>
                     </label>
 
                     {% for categorie in categories %}
                         <label class="filtre">
-                            <input type="radio" name="categorie" value="{{ categorie.id }}"
-                                   {% if categorieId == categorie.id %}checked{% endif %}>
+                            <input
+                                type="radio"
+                                name="categorie"
+                                value="{{ categorie.id }}"
+                                {% if categorieId == categorie.id %}checked{% endif %}
+                            >
                             <span>{{ categorie.name }}</span>
                         </label>
                     {% endfor %}
@@ -77,6 +94,7 @@
                 {% else %}
                     <p class="shop-empty" role="status">Aucun produit ne correspond à ces filtres.</p>
                 {% endfor %}
+                {{ ux_pagination(produits, theme: 'pagination/shop.html.twig') }}
             </section>
         </div>
     </main>

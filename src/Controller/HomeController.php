@@ -13,6 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\UX\Pagination\PaginatorInterface;
 
 class HomeController extends AbstractController
 {
@@ -45,9 +46,13 @@ class HomeController extends AbstractController
         ProductRepository $productRepository,
         CategoryRepository $categoryRepository,
         BrandRepository $brandRepository,
+        PaginatorInterface $paginator,
     ): Response {
         $categorieId = $request->query->getInt('categorie', 0);
         $marqueId = $request->query->getInt('marque', 0);
+
+        $page = max(1, $request->query->getInt('page', 1));
+
         $criteres = [];
 
         if ($categorieId !== 0) {
@@ -69,6 +74,11 @@ class HomeController extends AbstractController
                 static fn ($produit): bool => $produit->getPrice() <= $prixMaxCentimes,
             );
         }
+
+        $produits = $paginator->query($produits)
+            ->perPage(10)
+            ->throwOnOutOfRange()
+            ->paginate(page: $page);
 
         return $this->render('shop.html.twig', [
             'prixMax' => $prixMax,

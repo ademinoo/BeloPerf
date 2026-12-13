@@ -296,6 +296,9 @@
             "config/packages/ux_icons.yaml"
         ]
     },
+    "symfony/ux-pagination": {
+        "version": "v3.8.0"
+    },
     "symfony/ux-turbo": {
         "version": "3.7",
         "recipe": {
