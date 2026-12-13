@@ -17,34 +17,13 @@ use Symfony\Component\Routing\Attribute\Route;
 class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home')]
-    public function index(CategoryRepository $categoryRepository, SliderRepository $sliderRepository): Response
+    public function index(
+        CategoryRepository $categoryRepository,
+        ProductRepository $productRepository,
+        SliderRepository $sliderRepository,
+    ): Response
     {
-        $produits = [
-            [
-                'nom' => 'Stage 1',
-                'prix' => 349,
-                'description' => 'Optimisation ECU • Sans modification mécanique',
-                'image' => 'images/categories/stages.webp',
-            ],
-            [
-                'nom' => 'Downpipe inox',
-                'prix' => 299,
-                'description' => 'Échappement inox • Pour votre préparation moteur',
-                'image' => 'images/categories/downpipes.webp',
-            ],
-            [
-                'nom' => 'Filtre à air sport',
-                'prix' => 79,
-                'description' => 'Filtration sport • Pour votre admission',
-                'image' => 'images/categories/filtres-a-air.webp',
-            ],
-            [
-                'nom' => 'Carto Pop & Bang',
-                'prix' => 179,
-                'description' => 'Cartographie moteur • Sonorité à la décélération',
-                'image' => 'images/produits/pop-and-bang-version-originale.webp',
-            ],
-        ];
+        $produits = $productRepository->findBy(['bestSeller' => true]);
 
         $avis = [
             ['auteur' => 'Enzo B.', 'message' => 'De bons conseils pour choisir les pièces adaptées à ma voiture.'],
