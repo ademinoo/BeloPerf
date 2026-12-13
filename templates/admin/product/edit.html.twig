@@ -1,0 +1,11 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modifier un produit — Administration BeloPerf{% endblock %}
+
+{% block admin_content %}
+    <h1>Modifier le produit « {{ product.name }} »</h1>
+
+    {% include 'admin/product/_form.html.twig' with {form: form, button_label: 'Enregistrer les modifications'} only %}
+
+    <p><a href="{{ path('app_admin_product_index') }}">Retourner aux produits</a></p>
+{% endblock %}

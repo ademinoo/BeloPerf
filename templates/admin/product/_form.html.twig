@@ -1,0 +1,31 @@
+{{ form_start(form, {attr: {class: 'admin-form'}}) }}
+    {{ form_errors(form) }}
+    <div class="contact-field">
+        {{ form_row(form.name) }}
+    </div>
+    <div class="contact-field">
+        {{ form_row(form.description) }}
+    </div>
+    <div class="contact-field">
+        {{ form_row(form.price) }}
+    </div>
+    <div class="contact-field">
+        {{ form_row(form.note) }}
+    </div>
+    <div class="contact-field">
+        {{ form_row(form.family) }}
+    </div>
+    <div class="contact-field">
+        {{ form_row(form.brand) }}
+    </div>
+    <div class="contact-field">
+        {{ form_row(form.category) }}
+    </div>
+    <div class="contact-field">
+        {{ form_row(form.country) }}
+    </div>
+    <div class="contact-field">
+        {{ form_row(form.bestSeller) }}
+    </div>
+    <button type="submit" class="button btn-red">{{ button_label }}</button>
+{{ form_end(form) }}

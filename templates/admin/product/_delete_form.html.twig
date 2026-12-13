@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_admin_product_delete', {id: product.id}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete_product' ~ product.id) }}">
+    <button class="admin-delete-button" type="submit" aria-label="Supprimer le produit {{ product.name }}">Supprimer</button>
+</form>

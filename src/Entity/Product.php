@@ -5,8 +5,11 @@ namespace App\Entity;
 use App\Repository\ProductRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
+#[UniqueEntity(fields: ['name'], message: 'Un produit porte déjà ce nom.')]
 class Product
 {
     #[ORM\Id]
@@ -15,32 +18,48 @@ class Product
     private ?int $id = null;
 
     #[ORM\Column(length: 150, unique: true)]
+    #[Assert\NotBlank(message: 'Renseigne le nom du produit.')]
+    #[Assert\Length(max: 150, maxMessage: 'Le nom ne doit pas dépasser {{ limit }} caractères.')]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'Renseigne la description du produit.')]
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Assert\PositiveOrZero(message: 'Le prix doit être positif ou nul.')]
     private ?int $price = null;
 
     #[ORM\Column]
+    #[Assert\Range(
+        min: 0,
+        max: 20,
+        notInRangeMessage: 'La note doit être comprise entre {{ min }} et {{ max }}.',
+    )]
     private ?int $note = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: 'Renseigne la famille du produit.')]
+    #[Assert\Length(max: 100, maxMessage: 'La famille ne doit pas dépasser {{ limit }} caractères.')]
     private ?string $family = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: 'Renseigne le pays du produit.')]
+    #[Assert\Length(max: 100, maxMessage: 'Le pays ne doit pas dépasser {{ limit }} caractères.')]
     private ?string $country = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: 'Indique si le produit est un Best Seller.')]
     private ?bool $bestSeller = null;
 
     #[ORM\ManyToOne(inversedBy: 'products')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'Sélectionne une marque.')]
     private ?Brand $brand = null;
 
     #[ORM\ManyToOne(inversedBy: 'products')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'Sélectionne une catégorie.')]
     private ?Category $category = null;
 
     #[ORM\Column(length: 255, nullable: true)]
