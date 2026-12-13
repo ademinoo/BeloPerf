@@ -119,7 +119,9 @@
         <div class="categorie-card">
             {% for categorie in categories %}
                 <a class="card" href="{{ path('app_shop', {categorie: categorie.id}) }}">
-                    <img src="{{ asset(categorie.image) }}" alt="">
+                    {% if categorie.image %}
+                        <img src="{{ asset(categorie.image) }}" alt="">
+                    {% endif %}
                     <div>
                         <span>{{ categorie.name }}</span>
                         {{ ux_icon('tabler:arrow-right', {class: 'icon button-icon', 'aria-hidden': 'true', focusable: 'false'}) }}

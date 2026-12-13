@@ -1,0 +1,33 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Catégories — Administration BeloPerf{% endblock %}
+
+{% block admin_content %}
+    <h1>Catégories</h1>
+    <p><a class="button btn-red" href="{{ path('app_admin_category_new') }}">Ajouter une catégorie</a></p>
+
+    <div class="admin-table-scroll" tabindex="0" role="region" aria-label="Catégories">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Produits associés</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                    <tr>
+                        <td>{{ category.name }}</td>
+                        <td>{{ category.products|length }}</td>
+                        <td><a href="{{ path('app_admin_category_edit', {id: category.id}) }}">Modifier</a></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3">Aucune catégorie.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

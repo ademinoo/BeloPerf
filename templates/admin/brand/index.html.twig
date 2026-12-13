@@ -1,0 +1,30 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Marques — Administration BeloPerf{% endblock %}
+
+{% block admin_content %}
+    <h1>Marques</h1>
+
+    <div class="admin-table-scroll" tabindex="0" role="region" aria-label="Marques">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Produits associés</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for brand in brands %}
+                    <tr>
+                        <td>{{ brand.name }}</td>
+                        <td>{{ brand.products|length }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="2">Aucune marque.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

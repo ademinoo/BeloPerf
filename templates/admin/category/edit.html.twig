@@ -1,0 +1,11 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modifier une catégorie — Administration BeloPerf{% endblock %}
+
+{% block admin_content %}
+    <h1>Modifier la catégorie « {{ category.name }} »</h1>
+
+    {% include 'admin/category/_form.html.twig' with {form: form, button_label: 'Enregistrer les modifications'} only %}
+
+    <p><a href="{{ path('app_admin_category_index') }}">Retourner aux catégories</a></p>
+{% endblock %}

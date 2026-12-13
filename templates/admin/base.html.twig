@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <main class="admin-page">
+        <nav class="admin-nav" aria-label="Administration">
+            <a href="{{ path('app_admin_contact_index') }}">Demandes de contact</a>
+            <a href="{{ path('app_admin_slider_index') }}">Slides</a>
+            <a href="{{ path('app_admin_product_index') }}">Produits</a>
+            <a href="{{ path('app_admin_brand_index') }}">Marques</a>
+            <a href="{{ path('app_admin_category_index') }}">Catégories</a>
+        </nav>
+
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <p class="admin-flash admin-flash-{{ type }}" role="status">{{ message }}</p>
+            {% endfor %}
+        {% endfor %}
+
+        {% block admin_content %}{% endblock %}
+    </main>
+{% endblock %}

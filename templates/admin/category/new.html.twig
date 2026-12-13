@@ -1,0 +1,11 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouvelle catégorie — Administration BeloPerf{% endblock %}
+
+{% block admin_content %}
+    <h1>Nouvelle catégorie</h1>
+
+    {% include 'admin/category/_form.html.twig' with {form: form, button_label: 'Ajouter'} only %}
+
+    <p><a href="{{ path('app_admin_category_index') }}">Retourner aux catégories</a></p>
+{% endblock %}
